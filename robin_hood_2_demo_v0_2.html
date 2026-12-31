@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#07111f">
+<title>ROBIN HOOD 2.0 — Demo 0.2</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#14263a;--line:#263b53;--text:#edf5ff;--muted:#9bb0c7;--blue:#42c8ff;--gold:#f4c65e;--red:#ff647c;--green:#66e0ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#153a55 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.55}
+header{padding:20px 16px 14px;border-bottom:1px solid var(--line);background:#07111fe8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:800}.brand b{color:var(--gold)}h1{font-size:25px;margin:3px 0 0;line-height:1.25}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+main{max-width:760px;margin:auto;padding:14px 12px 40px}.hero{border:1px solid #24506b;border-radius:18px;padding:17px;background:linear-gradient(135deg,#102a40,#101b30 60%,#251d31);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #42c8ff22;border-radius:50%;left:-65px;top:-80px;box-shadow:0 0 0 20px #42c8ff08,0 0 0 45px #42c8ff05}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1px}.hero h2{font-size:22px;margin:5px 0}.hero p{font-size:13px;color:#c4d4e5;max-width:490px;margin:4px 0 13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}.stat{background:#091727a8;border:1px solid #28435c;border-radius:12px;padding:9px;text-align:center}.stat strong{display:block;font-size:20px;color:var(--blue)}.stat small{font-size:10px;color:var(--muted)}
+.section{margin-top:17px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.sectionhead h3{margin:0;font-size:16px}.tag{font-size:10px;color:var(--green);border:1px solid #2d765f;border-radius:20px;padding:3px 8px}
+.card{background:linear-gradient(145deg,var(--panel),#0d1929);border:1px solid var(--line);border-radius:15px;padding:13px;margin:8px 0}.card h4{margin:0 0 4px;font-size:15px}.card p{margin:4px 0;color:var(--muted);font-size:12px}.missiontop{display:flex;justify-content:space-between;gap:10px;align-items:center}.difficulty{font-size:10px;color:var(--gold);white-space:nowrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 13px;background:linear-gradient(100deg,#1688b7,#2364a3);color:white;font-weight:750;font-size:12px;min-height:40px}button.secondary{background:#1b2e43;border:1px solid #35506b;color:#dcecff}button.gold{background:linear-gradient(100deg,#c38c25,#e8b94f);color:#201707}button:disabled{opacity:.45;cursor:not-allowed}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.region{background:#102238;border:1px solid #2a4660;border-radius:12px;padding:11px}.region strong{display:block;font-size:13px}.region small{color:var(--muted);font-size:10px}.bar{height:7px;border-radius:8px;background:#26384a;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:8px}
+.console{background:#050c15;border:1px solid #1c526b;border-radius:12px;padding:12px;font-family:ui-monospace,monospace;direction:ltr;text-align:left;color:#8ee4ff;font-size:11px;min-height:82px;white-space:pre-line}
+.choice{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #26394c;padding:9px 0}.choice span{font-size:12px;color:#d7e4f2}
+.notice{font-size:11px;color:var(--muted);border-right:3px solid var(--gold);padding:7px 10px;background:#192333;border-radius:7px}
+nav{display:flex;gap:6px;overflow:auto;margin:13px 0 4px;padding-bottom:3px}nav button{flex:1;min-width:82px;padding:8px 5px;background:#12243a;border:1px solid #29415a}
+footer{text-align:center;color:#718aa4;font-size:10px;padding:20px 8px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.sheet{background:#102034;border:1px solid #35506b;border-radius:18px 18px 12px 12px;padding:17px;width:min(100%,560px);max-height:85vh;overflow:auto}.sheet h3{margin:0 0 6px}.sheet p{color:#b8c9dc;font-size:13px}.answers{display:grid;gap:8px}.answers button{text-align:right;background:#1a3047;border:1px solid #34536e}.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#e7f5ff;color:#0a2030;padding:9px 15px;border-radius:30px;font-size:12px;font-weight:800;display:none;z-index:20;white-space:nowrap}
+@media(min-width:600px){main{padding:22px}.hero{padding:22px}.stats{max-width:440px}.grid2{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">ROBIN HOOD <b>2.0</b> · DIGITAL REVOLUTION · v0.2</div><h1>ثورة الوعي تبدأ بالمعلومة</h1><p>لعبة استراتيجية تجريبية — كل الأسماء والأموال والعمليات افتراضية.</p></header>
+<main>
+<section class="hero">
+ <div class="kicker">SHERWOOD AI // SYSTEM ONLINE</div>
+ <h2>مرحباً بك أيها المحقق</h2>
+ <p>العالم الافتراضي مليء بشبكات مالية غامضة. اجمع الأدلة، اكشف التلاعب، ثم اتخذ قراراً يساعد المجتمعات المتضررة.</p>
+ <button class="gold" onclick="startMission()">ابدأ المهمة الأولى</button>
+ <div class="stats">
+  <div class="stat"><strong id="xp">0</strong><small>نقاط الخبرة</small></div>
+  <div class="stat"><strong id="evidence">0</strong><small>أدلة مكتشفة</small></div>
+  <div class="stat"><strong id="aid">0</strong><small>وحدات مساعدة</small></div>
+ </div>
+</section>
+<nav><button onclick="showSection('missions')">المهمات</button><button onclick="showSection('map')">العالم</button><button onclick="showSection('lab')">مختبر SHERWOOD</button><button onclick="showSection('profile')">ملفي</button></nav>
+<section id="missions" class="section">
+ <div class="sectionhead"><h3>المهمة الرئيسية</h3><span class="tag">متاحة الآن</span></div>
+ <div class="card">
+  <div class="missiontop"><h4>01 — المليارات المفقودة</h4><span class="difficulty">الصعوبة: مبتدئ</span></div>
+  <p>في دولة خيالية تُدعى نوران، تشير سجلات عامة إلى أن أموالاً مخصصة للمياه والدواء لم تصل إلى وجهتها. افحص الروابط بين ثلاث شركات افتراضية.</p>
+  <div class="notice">هدفك: التمييز بين الدليل الحقيقي والاشتباه، لا اتهام أي جهة دون إثبات.</div>
+  <p id="missionStatus">الحالة: لم تبدأ بعد.</p>
+  <div class="bar" aria-label="تقدم المهمة"><i id="missionProgress" style="width:0%"></i></div>
+  <p id="progressLabel">التقدم: 0 من 3 مراحل</p>
+  <button onclick="startMission()" id="missionButton">فتح ملف القضية</button>
+ </div>
+ <div class="card">
+  <h4>دفتر الأدلة</h4>
+  <p>لا يُسجَّل أي عنصر هنا إلا بعد اختيار خطوة التحقيق المناسبة.</p>
+  <div id="evidenceLog" class="notice">لم تُجمع أدلة بعد.</div>
+ </div>
+ <div class="sectionhead"><h3>مهمات قادمة</h3><span class="tag">مقفلة</span></div>
+ <div class="card"><h4>02 — شبكة الشركات الوهمية</h4><p>تتبع الملكية المستفيدة في سجلات تجارية خيالية.</p><button class="secondary" disabled>قريباً</button></div>
+ <div class="card"><h4>03 — أزمة الدواء</h4><p>وازن بين الموارد المحدودة واحتياجات ثلاث مناطق.</p><button class="secondary" disabled>قريباً</button></div>
+</section>
+<section id="map" class="section" hidden>
+ <div class="sectionhead"><h3>خريطة عالم اللعبة</h3><span class="tag">عالم افتراضي</span></div>
+ <p class="notice">هذه مناطق خيالية وليست بيانات عن دول أو أزمات حقيقية.</p>
+ <div class="grid2">
+  <div class="region"><strong>نوران · الساحل</strong><small>الحاجة الأساسية: الماء</small><div class="bar"><i style="width:28%"></i></div></div>
+  <div class="region"><strong>وادي الأمل</strong><small>الحاجة الأساسية: الدواء</small><div class="bar"><i style="width:42%"></i></div></div>
+  <div class="region"><strong>مدينة السهل</strong><small>الحاجة الأساسية: الغذاء</small><div class="bar"><i style="width:19%"></i></div></div>
+  <div class="region"><strong>مرتفعات النور</strong><small>الحاجة الأساسية: البنية الأساسية</small><div class="bar"><i style="width:55%"></i></div></div>
+ </div>
+</section>
+<section id="lab" class="section" hidden>
+ <div class="sectionhead"><h3>مختبر SHERWOOD AI</h3><span class="tag">محاكاة آمنة</span></div>
+ <div class="card"><h4>محلل الروابط المالية</h4><p>يحلل المختبر بيانات القضية الافتراضية ويقترح أين ينبغي للمحقق أن يبحث.</p><div class="console" id="console">SHERWOOD AI v0.2
+> Awaiting investigator command...</div><button onclick="runAnalysis()">تشغيل التحليل</button></div>
+ <div class="card"><h4>مبدأ المختبر</h4><p>نستخدم سجلات مصطنعة وألغازاً تعليمية. لا يتصل المختبر ببنوك أو محافظ أو أنظمة حقيقية، ولا يحاول كسر تشفير حقيقي.</p></div>
+</section>
+<section id="profile" class="section" hidden>
+ <div class="sectionhead"><h3>ملف المحقق</h3><span class="tag">مبتدئ</span></div>
+ <div class="card"><h4>الاسم الرمزي: SHERWOOD-01</h4><p>رتبتك: باحث عن الحقيقة</p><p id="profileStats">الخبرة: 0 · الأدلة: 0 · المساعدة: 0</p><button class="secondary" onclick="resetGame()">إعادة ضبط التقدم</button></div>
+</section>
+<footer>ROBIN HOOD 2.0 · DEMO 0.2<br>العدالة تبدأ بالدليل — لا تستهدف اللعبة أشخاصاً أو مؤسسات حقيقية.</footer>
+</main>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle"></h3><p id="modalText"></p><div class="answers" id="answers"></div><p id="feedback"></p><button class="secondary" onclick="closeModal()">إغلاق</button></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const defaultState={xp:0,evidence:0,aid:0,started:false,done:false,step:0,analysisUsed:false,log:[]};
+function loadState(){try{const saved=JSON.parse(localStorage.getItem('rh20save')||'{}');return {...defaultState,...saved,log:Array.isArray(saved.log)?saved.log:[]};}catch(e){return {...defaultState};}}
+let state=loadState();
+function save(){try{localStorage.setItem('rh20save',JSON.stringify(state));}catch(e){toast('تعذر حفظ التقدم على هذا المتصفح');}render();}
+function render(){['xp','evidence','aid'].forEach(k=>document.getElementById(k).textContent=state[k]);document.getElementById('missionStatus').textContent='الحالة: '+(state.done?'اكتملت المهمة بنجاح.':state.started?'قيد التحقيق.':'لم تبدأ بعد.');document.getElementById('profileStats').textContent=`الخبرة: ${state.xp} · الأدلة: ${state.evidence} · المساعدة: ${state.aid}`;document.getElementById('missionProgress').style.width=(state.done?100:state.step/3*100)+'%';document.getElementById('progressLabel').textContent=`التقدم: ${state.done?3:state.step} من 3 مراحل`;document.getElementById('missionButton').textContent=state.done?'مهمة مكتملة':state.started?'متابعة التحقيق':'فتح ملف القضية';document.getElementById('missionButton').disabled=state.done;const log=document.getElementById('evidenceLog');log.textContent=state.log.length?state.log.map((x,i)=>`${i+1}. ${x}`).join('\n'):'لم تُجمع أدلة بعد.';log.style.whiteSpace='pre-line';}
+function showSection(id){['missions','map','lab','profile'].forEach(x=>document.getElementById(x).hidden=x!==id);window.scrollTo({top:document.querySelector('nav').offsetTop-10,behavior:'smooth'});}
+function openModal(title,txt,opts){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=txt;document.getElementById('feedback').textContent='';const a=document.getElementById('answers');a.innerHTML='';opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.label;b.onclick=o.action;a.appendChild(b);});document.getElementById('modal').classList.add('show');}
+function closeModal(){document.getElementById('modal').classList.remove('show');}
+let toastTimer;function toast(t){const x=document.getElementById('toast');x.textContent=t;x.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.style.display='none',1900);}
+function startMission(){if(state.done){toast('لقد أكملت هذه المهمة بالفعل');return;}state.started=true;save();if(state.step===0){openModal('ملف القضية: المليارات المفقودة','أمامك ثلاث شركات افتراضية. إحدى الشركات تلقت أموالاً عامة ثم حوّلت جزءاً منها إلى شركة مرتبطة بها. ما أول خطوة سليمة؟',[{label:'فحص السجلات العامة ومصدر البيانات',action:()=>step1(true)},{label:'اتهام الشركة فوراً',action:()=>step1(false)},{label:'محاولة الدخول إلى حسابها البنكي',action:()=>step1(false)}]);}else if(state.step===1){step2();}else if(state.step===2){step3Prompt();}}
+function step1(ok){if(ok){state.evidence++;state.xp+=10;state.log.push('فاتورة عامة وتاريخ تحويل متطابقان — قرينة أولية تحتاج إلى تحقق.');state.step=1;save();next('جيد. بدأت بمصدر يمكن التحقق منه. ظهرت فاتورة عامة وتاريخ تحويل متطابقان، لكنهما لا يثبتان وحدهما وجود جريمة.');}else{state.xp=Math.max(0,state.xp-2);save();openModal('راجع منهج التحقيق','هذا تصرف متسرع أو غير قانوني. التحقيق يبدأ بمعلومات مشروعة قابلة للتحقق.',[{label:'إعادة المحاولة',action:()=>startMission()}]);}}
+function next(msg){openModal('تحليل SHERWOOD AI',msg,[{label:'متابعة تحليل الروابط',action:()=>step2()}]);}
+function step2(){openModal('اللغز الثاني: صلة الشركات','السجل الافتراضي يبين أن الشركة (ب) تملك 60% من الشركة (ج)، وأن الشركة (ج) تلقت جزءاً من المبلغ. ما الاستنتاج الأدق؟',[{label:'هناك صلة ملكية تستحق الفحص، وليست دليلاً نهائياً على فساد',action:()=>step2Answer(true)},{label:'ثبتت الجريمة قطعاً',action:()=>step2Answer(false)},{label:'لا توجد أي معلومة مفيدة',action:()=>step2Answer(false)}]);}
+function step2Answer(ok){if(ok){state.evidence++;state.xp+=15;state.log.push('السجل يثبت ملكية الشركة (ب) نسبة 60% من (ج) — صلة تستحق الفحص.');state.step=2;save();step3Prompt();}else{openModal('التمييز بين الدليل والاستنتاج','ملكية شركة لأخرى معلومة مهمة، لكنها لا تثبت وحدها ارتكاب مخالفة. حاول مرة أخرى.',[{label:'إعادة فحص السجل',action:()=>step2()}]);}}
+function step3Prompt(){openModal('اللغز الثالث: القرار','أصبح لديك سجل تحويل ورابط ملكية. ما الخطوة المسؤولة التالية؟',[{label:'طلب تدقيق مستقل والتحقق من العقد والتسليم',action:()=>finish(true)},{label:'نشر اتهامات وأسماء دون تحقق',action:()=>finish(false)},{label:'الاستيلاء على الأموال من الحسابات',action:()=>finish(false)}]);}
+function finish(ok){if(ok){state.evidence++;state.xp+=25;state.aid+=3;state.done=true;state.step=3;state.log.push('قرار التحقيق: طلب تدقيق مستقل ومقارنة العقد بما تم تسليمه.');save();openModal('اكتملت المهمة!','أحسنت. جمعت قرائن أولية وطلبت تدقيقاً مستقلاً. في عالم اللعبة الافتراضي، تحررت ثلاث وحدات مساعدة لتوزيع الماء والدواء والغذاء. تذكّر: الأدلة لا تعني الإدانة قبل التحقق.',[{label:'العودة إلى لوحة المهمات',action:()=>{closeModal();showSection('missions');}}]);}else{openModal('قرار يحتاج إلى مراجعة','التشهير دون تحقق أو الاستيلاء على الأموال قد يضر الأبرياء. القوة الحقيقية للمحقق هي التثبت والمساءلة.',[{label:'إعادة التفكير في القرار',action:()=>step3Prompt()}]);}}
+function runAnalysis(){document.getElementById('console').textContent='> Loading fictional public records...\n> Mapping company relationships...\n> Comparing invoice and transfer dates...\n> 1 ownership link detected.\n> Confidence: preliminary.\n> Recommendation: independent audit required.';if(!state.analysisUsed){state.xp+=2;state.analysisUsed=true;save();toast('+2 خبرة: أول تحليل للملف');}else{toast('التحليل أُجري سابقاً — لا نقاط إضافية');}}
+function resetGame(){if(confirm('هل تريد مسح تقدم اللعبة والبدء من جديد؟')){state={...defaultState,log:[]};try{localStorage.removeItem('rh20save');}catch(e){}save();document.getElementById('console').textContent='SHERWOOD AI v0.2\n> Awaiting investigator command...';toast('تمت إعادة بداية اللعبة');}}
+render();
+</script>
+</body></html>
